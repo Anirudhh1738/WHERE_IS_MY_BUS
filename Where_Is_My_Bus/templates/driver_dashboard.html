@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Driver GPS · WHERE IS MY BUS?</title><link rel="stylesheet" href="/static/style.css"></head><body class="driver-bg"><header class="topbar"><a class="wordmark" href="/">WHERE IS MY BUS?</a><form method="post" action="/logout"><button class="logout">Logout</button></form></header><main class="driver-panel"><p class="eyebrow">AUTHORISED DRIVER PORTAL</p><h1>Good day, {{driver_name}}.</h1><p class="muted">Your assigned vehicle is:</p><div class="assigned-bus">🚌 {{bus_name}}</div><div class="gps-card"><div class="gps-icon">◎</div><h2 id="gpsTitle">Ready to share live location</h2><p id="gpsText" class="muted">Keep this page open and allow location access. Your location will be visible to logged-in students while sharing is active.</p><button id="startBtn" class="btn">Start Route & Live Location</button><button id="completeBtn" class="btn stop" disabled>Complete Route (at final stop)</button><div class="gps-stats"><div><small>GPS STATUS</small><b id="gpsStatus">Not sharing</b></div><div><small>ACCURACY</small><b id="accuracy">—</b></div><div><small>LAST UPDATE</small><b id="lastUpdate">—</b></div></div></div><p class="tiny">The active trip is saved on the server and can resume after a page reload if this browser is still allowed to use GPS. Keep this page open and prevent battery optimisation. A browser cannot send GPS after it is fully closed or suspended; uninterrupted background tracking requires a native Android foreground-location app or a dedicated GPS tracker. Complete the route only after reaching the final stop.</p></main><script>
+let watchId=null,sendTimer=null,lastPosition=null,busy=false,tripActive=false;
+const start=document.getElementById('startBtn'),complete=document.getElementById('completeBtn');
+function status(title,text,state){document.getElementById('gpsTitle').textContent=title;document.getElementById('gpsText').textContent=text;document.getElementById('gpsStatus').textContent=state;}
+async function sendPosition(){
+  if(!lastPosition||busy||!tripActive)return; busy=true;
+  try{
+    const c=lastPosition.coords;
+    const res=await fetch('/api/driver/location',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({latitude:c.latitude,longitude:c.longitude,speed:c.speed,accuracy:c.accuracy})});
+    if(!res.ok)throw new Error('Server rejected location');
+    document.getElementById('accuracy').textContent=Math.round(c.accuracy)+' m';
+    document.getElementById('lastUpdate').textContent=new Date().toLocaleTimeString();
+  }catch(e){status('Connection problem','GPS could not be saved. Check internet/database connection.','Connection error');}
+  finally{busy=false;}
+}
+function beginGps(){
+  if(!navigator.geolocation){status('GPS unavailable','This browser does not support location sharing.','Unavailable');return;}
+  if(watchId!==null)return;
+  status('Connecting to GPS','Allow location access and keep this page active.','Connecting…');
+  watchId=navigator.geolocation.watchPosition(pos=>{
+    lastPosition=pos;status('Live location is active','Your bus location is being shared with students.','LIVE');
+    sendPosition();if(!sendTimer)sendTimer=setInterval(sendPosition,5000);
+    start.style.display='none';complete.disabled=false;
+  },err=>{
+    status('GPS temporarily unavailable',err.message+' Check location permission and phone location settings.','GPS error');
+    if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null;}
+    start.style.display='inline-block';start.disabled=false;
+  },{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
+}
+async function startTrip(){
+  start.disabled=true;
+  try{
+    const r=await fetch('/api/driver/trip',{method:'POST'});
+    if(!r.ok)throw new Error('Could not save active trip');
+    tripActive=true;beginGps();
+  }catch(e){start.disabled=false;status('Could not start route','Check your internet and MongoDB connection, then try again.','Not started');}
+}
+async function restoreTrip(){
+  try{
+    const r=await fetch('/api/driver/trip');
+    const d=await r.json();
+    if(d.active){tripActive=true;start.style.display='none';start.disabled=true;complete.disabled=false;beginGps();}
+  }catch(e){status('Could not restore trip','Refresh after checking your connection.','Connection error');}
+}
+async function completeTrip(){
+  if(!confirm('Only confirm after the bus reaches its final stop. Complete this route?'))return;
+  complete.disabled=true;
+  try{
+    const r=await fetch('/api/driver/complete-trip',{method:'POST'});
+    if(!r.ok)throw new Error('Could not complete trip');
+    tripActive=false;
+    if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;
+    if(sendTimer)clearInterval(sendTimer);sendTimer=null;lastPosition=null;
+    start.style.display='inline-block';start.disabled=false;
+    status('Route completed','Live sharing has ended for this trip.','Completed');
+  }catch(e){complete.disabled=false;status('Could not complete route','Try again when the connection is available.','Connection error');}
+}
+start.addEventListener('click',startTrip);
+complete.addEventListener('click',completeTrip);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tripActive&&watchId===null)beginGps();});
+restoreTrip();
+</script></body></html>
