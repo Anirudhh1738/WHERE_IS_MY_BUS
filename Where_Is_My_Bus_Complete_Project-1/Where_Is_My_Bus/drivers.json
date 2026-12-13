@@ -1,0 +1,67 @@
+{
+  "kakati_driver": {
+    "name": "Kakati Driver",
+    "bus_id": "BUS1",
+    "password_hash": "pbkdf2:sha256:600000$2055c4cd2b4a87b7$b02667ae7ddf4a86ab7b780e0a1b608c04a77bcbaaab9051525960fdc8b5a5a3"
+  },
+  "mahantesh_nagar_driver": {
+    "name": "Mahantesh Nagar Driver",
+    "bus_id": "BUS2",
+    "password_hash": "pbkdf2:sha256:600000$1da0a6498578ad44$6dc5f8a9d0e9cc047c4f3279008b57941e363a056a13ecffc4aae70c6b2b803e"
+  },
+  "hanuman_nagar_driver": {
+    "name": "Hanuman Nagar Driver",
+    "bus_id": "BUS3",
+    "password_hash": "pbkdf2:sha256:600000$da7111bf983ff0bb$549bc8e4372b85ccec7ea14b46ab6c45be4243058506826e8aeb41c046774224"
+  },
+  "shahapur_driver": {
+    "name": "Shahapur Driver",
+    "bus_id": "BUS5",
+    "password_hash": "pbkdf2:sha256:600000$12d248825d4170b1$5b7b6c585d4d50ffe019d2ca118b5e3f38633fd76d17272508969bf87a3070dd"
+  },
+  "uchagaon_driver": {
+    "name": "Uchagaon Ganeshpur Driver",
+    "bus_id": "BUS6",
+    "password_hash": "pbkdf2:sha256:600000$a11890a2cfbeaf78$23a92608b1b29dca82abf959f8eb1c60d76776503df5e165db59580d195960d4"
+  },
+  "rto_cbt_driver": {
+    "name": "RTO Circle CBT Driver",
+    "bus_id": "BUS8",
+    "password_hash": "pbkdf2:sha256:600000$cad846b8e96411a5$350c50f9364ab637166082b87cd349ec829369971b267d3526fd3b369776953a"
+  },
+  "marihal_driver": {
+    "name": "Marihal Sambra Driver",
+    "bus_id": "BUS9",
+    "password_hash": "pbkdf2:sha256:600000$7bc34a17f9cfb435$3be2b8b997e61919acb275cbd3bfaa9aa2ce9a6fcef86dea38ca9c6ea52dadb8"
+  },
+  "khanapur_driver": {
+    "name": "Khanapur Driver",
+    "bus_id": "BUS10",
+    "password_hash": "pbkdf2:sha256:600000$6e40f32c65318f12$86733051ed37afe6c9488bef608979916f124e04033806157f1f048f28e931c7"
+  },
+  "rc_nagar_driver": {
+    "name": "RC Nagar Driver",
+    "bus_id": "BUS12",
+    "password_hash": "pbkdf2:sha256:600000$9e6e6ec29f95d5cc$59a4aa5d587a6b158a664f049810990729d91f6e8df18896683b294b99576ea4"
+  },
+  "vadagaon_driver": {
+    "name": "Vadagaon Driver",
+    "bus_id": "BUS13",
+    "password_hash": "pbkdf2:sha256:600000$f1bad8bd34b13f70$a2a95001dbbe293eee0ee8771a5d475de2eaaa5b761a5b37eb1366e8c6e9567d"
+  },
+  "shahu_nagar_driver": {
+    "name": "Shahu Nagar Driver",
+    "bus_id": "BUS14",
+    "password_hash": "pbkdf2:sha256:600000$be7665cd80c33827$ac4f239b40550abcd1bcf61381c2f3079ef273fa9858d2d14affe674de2a1fa5"
+  },
+  "ramteerth_nagar_driver": {
+    "name": "Ramteerth Nagar Driver",
+    "bus_id": "BUS15",
+    "password_hash": "pbkdf2:sha256:600000$cfe708448497ef44$1e3662dba1c0f895e9c6d5a538f2b52bc7e53ae82c1e5d712b40e95e100115d9"
+  },
+  "bhagya_nagar_driver": {
+    "name": "Bhagya Nagar Driver",
+    "bus_id": "BUS16",
+    "password_hash": "pbkdf2:sha256:600000$40c982e094955844$a59896e42d5b808091c50d889f14fa6ce75e0d0df0319ac86e819bd7d3f9a921"
+  }
+}
