@@ -1,0 +1,7 @@
+WHERE IS MY BUS? ORIGINAL CODE PRESERVATION
+
+The original project was a handwritten Python/Tkinter desktop application named WHERE IS MY BUS?. Its known design and core ideas are retained in this web adaptation: yellow route branding, student USN/name verification, original bus routes, and the map-based tracking workflow.
+
+The exact original yellow_route.py source file was not present among the files available for this update, so it has NOT been reconstructed or falsely labelled as the original. Please add the exact original .py file to the legacy_original/ folder when available. The live website is the Flask web adaptation; Tkinter itself cannot run inside a browser.
+
+In app.py, comments marked AI-ADDED identify the web, authentication, GPS, and tracking additions.
